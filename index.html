@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Experience &amp; Budget Visualizer</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <!-- Storage error warning banner (hidden by default) -->
+    <div id="warning-banner" style="display: none;">
+      <p>⚠️ Local Storage is unavailable or returned corrupt data. Your transactions will not be saved this session.</p>
+    </div>
+
+    <!-- Running total balance -->
+    <section id="balance-display">
+      <h1>Total Balance: <span id="balance-amount">0</span></h1>
+    </section>
+
+    <!-- Add transaction form -->
+    <form id="transaction-form" novalidate>
+      <section class="field-group">
+        <label for="input-name">Item Name</label>
+        <input type="text" id="input-name" name="name" placeholder="e.g. Coffee" autocomplete="off" />
+        <span id="error-name" class="error-msg" aria-live="polite"></span>
+      </section>
+
+      <section class="field-group">
+        <label for="input-amount">Amount</label>
+        <input type="number" id="input-amount" name="amount" placeholder="e.g. 4.50" min="0.01" step="any" />
+        <span id="error-amount" class="error-msg" aria-live="polite"></span>
+      </section>
+
+      <section class="field-group">
+        <label for="select-category">Category</label>
+        <select id="select-category" name="category">
+          <option value="">-- Select a category --</option>
+          <option value="Food">Food</option>
+          <option value="Transport">Transport</option>
+          <option value="Fun">Fun</option>
+        </select>
+        <span id="error-category" class="error-msg" aria-live="polite"></span>
+      </section>
+
+      <button type="submit">Add Transaction</button>
+    </form>
+
+    <!-- Scrollable transaction list -->
+    <ul id="transaction-list" aria-label="Transaction list"></ul>
+
+    <!-- Pie chart -->
+    <div id="chart-container">
+      <canvas id="pie-chart" aria-label="Spending by category pie chart" role="img"></canvas>
+    </div>
+
+    <!-- Chart.js from CDN; onerror hides chart and shows fallback -->
+    <script
+      src="https://cdn.jsdelivr.net/npm/chart.js@4/dist/chart.umd.min.js"
+      onerror="document.getElementById('chart-container').style.display='none'; var fb=document.createElement('p'); fb.id='chart-fallback'; fb.textContent='Chart unavailable: could not load Chart.js from CDN.'; document.getElementById('chart-container').insertAdjacentElement('afterend', fb);"
+    ></script>
+
+    <!-- Application logic -->
+    <script src="js/app.js"></script>
+  </body>
+</html>

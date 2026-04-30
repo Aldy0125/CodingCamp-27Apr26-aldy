@@ -1,0 +1,291 @@
+/* ============================================================
+   Experience & Budget Visualizer — style.css
+   ============================================================ */
+
+/* ---------- Reset & base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial,
+    sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: #1a1a2e;
+  background-color: #f4f6fb;
+  min-height: 100vh;
+}
+
+/* ---------- Page wrapper ---------- */
+body > *:not(#warning-banner) {
+  max-width: 640px;
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+/* ---------- Warning banner ---------- */
+#warning-banner {
+  display: none; /* hidden by default; JS shows it on storage error */
+  background-color: #fff3cd;
+  border: 1px solid #ffc107;
+  border-left: 4px solid #e6a800;
+  color: #664d03;
+  padding: 0.75rem 1rem;
+  font-size: 0.9rem;
+  width: 100%;
+  /* full-width banner — not constrained by the max-width rule above */
+  max-width: 100%;
+}
+
+#warning-banner p {
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+/* ---------- Balance display ---------- */
+#balance-display {
+  background-color: #ffffff;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  padding: 1.25rem 1.5rem;
+  margin-top: 1.5rem;
+  margin-bottom: 1.25rem;
+  text-align: center;
+}
+
+#balance-display h1 {
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: #374151;
+}
+
+#balance-amount {
+  color: #2563eb;
+  font-weight: 700;
+}
+
+/* ---------- Transaction form ---------- */
+#transaction-form {
+  background-color: #ffffff;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  padding: 1.5rem;
+  margin-bottom: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* Each label → input/select → error stacked vertically */
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.field-group label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #374151;
+}
+
+.field-group input,
+.field-group select {
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 1rem;
+  color: #1a1a2e;
+  background-color: #f9fafb;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.field-group input:focus,
+.field-group select:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+  background-color: #ffffff;
+}
+
+/* Error messages — hidden by default; JS sets display:inline/block to show */
+.error-msg {
+  display: none;
+  color: #dc2626;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+/* Submit button */
+#transaction-form button[type="submit"] {
+  align-self: flex-start;
+  padding: 0.55rem 1.25rem;
+  background-color: #2563eb;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.1s ease;
+}
+
+#transaction-form button[type="submit"]:hover {
+  background-color: #1d4ed8;
+}
+
+#transaction-form button[type="submit"]:active {
+  transform: scale(0.97);
+}
+
+/* ---------- Transaction list ---------- */
+#transaction-list {
+  list-style: none;
+  background-color: #ffffff;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  padding: 0.5rem 0;
+  margin-bottom: 1.25rem;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+/* Each list item: name | amount | category | delete — horizontal row */
+#transaction-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.65rem 1rem;
+  border-bottom: 1px solid #f3f4f6;
+  font-size: 0.9rem;
+}
+
+#transaction-list li:last-child {
+  border-bottom: none;
+}
+
+/* Item name — grows to fill available space */
+#transaction-list li .item-name {
+  flex: 1 1 auto;
+  font-weight: 500;
+  color: #1a1a2e;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Amount */
+#transaction-list li .item-amount {
+  flex: 0 0 auto;
+  font-weight: 600;
+  color: #2563eb;
+  white-space: nowrap;
+}
+
+/* Category badge */
+#transaction-list li .item-category {
+  flex: 0 0 auto;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  background-color: #e0e7ff;
+  color: #3730a3;
+  white-space: nowrap;
+}
+
+/* Delete button — small danger style */
+#transaction-list li .btn-delete {
+  flex: 0 0 auto;
+  padding: 0.25rem 0.6rem;
+  background-color: #fee2e2;
+  color: #dc2626;
+  border: 1px solid #fca5a5;
+  border-radius: 5px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+#transaction-list li .btn-delete:hover {
+  background-color: #dc2626;
+  color: #ffffff;
+  border-color: #dc2626;
+}
+
+/* ---------- Chart container ---------- */
+#chart-container {
+  background-color: #ffffff;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  padding: 1.25rem;
+  margin-bottom: 2rem;
+  max-width: 400px;
+  margin-left: auto;
+  margin-right: auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#pie-chart {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Chart unavailable fallback text */
+#chart-fallback {
+  max-width: 640px;
+  margin: 0 auto 1.5rem;
+  padding: 0 1rem;
+  color: #6b7280;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+/* ---------- Responsive — small screens (< 600px) ---------- */
+@media (max-width: 599px) {
+  body > *:not(#warning-banner) {
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+  }
+
+  #balance-display h1 {
+    font-size: 1.25rem;
+  }
+
+  #transaction-form {
+    padding: 1rem;
+  }
+
+  #transaction-form button[type="submit"] {
+    width: 100%;
+    align-self: stretch;
+    text-align: center;
+  }
+
+  /* On very small screens, allow the list row to wrap if needed */
+  #transaction-list li {
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  #transaction-list li .item-name {
+    flex: 1 1 100%;
+    white-space: normal;
+  }
+
+  #chart-container {
+    max-width: 100%;
+  }
+}
