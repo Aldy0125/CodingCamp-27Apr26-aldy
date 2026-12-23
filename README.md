@@ -1,2 +1,3 @@
 # CodingCamp-27Apr26-aldy
-Mini project Batch 27-04-2026
+
+Proyek mini CodingCamp angkatan 27 April 2026.
